@@ -1,0 +1,58 @@
+# config/pipelines/users_pipeline.yaml
+# Cấu hình pipeline ETL cho users
+
+pipeline:
+  name: users_etl_pipeline
+
+extractor:
+  type: csv
+  config:
+    file_path: /data/raw/users.csv
+    delimiter: ","
+    encoding: utf-8
+
+transformers:
+  - type: clean
+    config:
+      strip_strings: true
+      lowercase_keys: true
+      remove_empty_rows: true
+      fill_null:
+        country: unknown
+        status: active
+      drop_fields:
+        - internal_notes
+        - _temp
+
+  - type: type_cast
+    config:
+      casts:
+        age: int
+        salary: float
+        created_at: "datetime:%Y-%m-%d"
+        is_active: bool
+      on_error: "null"
+
+  - type: filter
+    config:
+      conditions:
+        - field: age
+          op: gte
+          value: 18
+        - field: email
+          op: not_null
+
+  - type: metadata
+    config:
+      add_ingested_at: true
+      add_run_id: true
+      add_pipeline_name: true
+      extra_fields:
+        source: users_csv
+        environment: "${ETL_ENV:production}"
+
+loader:
+  type: csv
+  config:
+    output_path: /data/processed/users_clean.csv
+    mode: write

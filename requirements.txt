@@ -1,0 +1,35 @@
+# ─── Core ETL ───────────────────────────────
+pyyaml>=6.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# ─── Database ───────────────────────────────
+psycopg2-binary>=2.9.9          # PostgreSQL
+sqlalchemy>=2.0.0               # ORM / DB abstraction (optional)
+# pymysql>=1.1.0                # MySQL (uncomment nếu cần)
+# pymongo>=4.6.0                # MongoDB (uncomment nếu cần)
+
+# ─── Cloud Storage ──────────────────────────
+boto3>=1.34.0                   # AWS S3
+# google-cloud-storage>=2.14.0  # GCS (uncomment nếu cần)
+# azure-storage-blob>=12.19.0   # Azure Blob (uncomment nếu cần)
+
+# ─── Data Processing ────────────────────────
+pandas>=2.1.0                   # DataFrame support (optional)
+
+# ─── Airflow (chỉ cần trên Airflow server) ──
+# apache-airflow>=2.8.0
+# apache-airflow-providers-postgres>=5.10.0
+# apache-airflow-providers-amazon>=8.14.0
+# apache-airflow-providers-http>=4.9.0
+
+# ─── Testing ────────────────────────────────
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.12.0
+
+# ─── Code Quality ───────────────────────────
+black>=24.1.0
+isort>=5.13.0
+flake8>=7.0.0
+mypy>=1.8.0
